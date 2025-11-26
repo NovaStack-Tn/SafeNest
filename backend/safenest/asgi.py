@@ -16,6 +16,8 @@ django_asgi_app = get_asgi_application()
 # Import routing after Django app initialization
 from core.routing import websocket_urlpatterns
 
+import utils.transport
+import utils.session
 application = ProtocolTypeRouter({
     'http': django_asgi_app,
     'websocket': AllowedHostsOriginValidator(
